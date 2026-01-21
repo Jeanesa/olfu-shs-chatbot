@@ -1,0 +1,198 @@
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: linear-gradient(to bottom, #003600, #006e00);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.campus {
+    text-align: end;
+    line-height: 0.3;
+    font-size: small;
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Makes the container take the full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevents unwanted scrollbars */
+}
+
+.content img {
+    position: absolute;
+    width: auto; /* Allows the width to adjust naturally */
+    height: 100vh; /* Ensures the image covers the full viewport height */
+    min-width: 100%; /* Ensures no blank space on the sides */
+    object-fit: cover; /* Ensures the image fills the space while maintaining aspect ratio */
+}
+
+.content::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1, 68, 1, 0.6); /* Green with 50% opacity */
+}
+
+.overlay-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    z-index: 2; /* Ensures text appears above the overlay */
+}
+
+.chat-box {
+    position: absolute; 
+    top: 60%; /* Move it to the center vertically */
+    left: 50%; /* Move it to the center horizontally */
+    transform: translate(-50%, -50%);
+    background-color: #003600;
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+    z-index: 1000; /* Ensures it's above everything */
+    display: block; /* Always visible */
+    height: 600px;
+}
+
+/* Chatbox header */
+.chat-box-header {
+    background: linear-gradient(to top, #003600, #006e00);
+    color: white;
+    padding: 3px 30px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Chat content area */
+.chat-content {
+    padding: 10px;
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+/* Custom scrollbar styling */
+.chat-content::-webkit-scrollbar {
+    width: 9px; /* Width of the scrollbar */
+}
+
+.chat-content::-webkit-scrollbar-track {
+    background: #003600; /* Dark green background for the scrollbar track */
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+    background: #006e00; /* Bright green for the scrollbar thumb */
+    border-radius: 10px; /* Rounded corners for the scrollbar thumb */
+}
+
+.chat-content::-webkit-scrollbar-thumb:hover {
+    background: #00a000; /* Lighter green when hovered */
+}
+
+/* User and bot message styling */
+.olfu-chat, .user {
+    display: flex;
+    /* align-items: center; */
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.olfu-chat img {
+    width: 35px;
+    height: 30px;
+    margin-right: 10px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(255, 255, 255, 0.5);
+}
+
+.olfu-reply, .user-chat {
+    padding: 0px 10px;
+    border-radius: 5px;
+    max-width: 80%;
+}
+
+.olfu-reply {
+    background-color: white;
+}
+
+.user-chat {
+    color: white;
+    background-color: #006e00;
+    padding: 3px 10px;
+}
+
+.user-icon {
+    background-color: #006e00;
+    padding: 10px 13px;
+    color: rgb(255, 255, 255);
+    font-size: small;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Push everything to the right */
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+/* Chatbox input area */
+.text-box {
+    display: flex;
+    padding-top: 5px;
+    border-top: 1px solid #ffffff80;
+    position: absolute;
+    bottom: 0; /* Fix it to the bottom */
+    left: 0;
+    width: 100%; /* Ensure it spans the full width */
+    background: #003600; /* Match chatbox background */
+    padding: 10px; /* Add padding */
+    box-sizing: border-box; /* Ensure padding doesn’t affect width */
+}
+
+
+.text-box textarea {
+    flex: 1;
+    padding: 5px;
+    border: none;
+    outline: none;
+    resize: none; /* Disable manual resizing */
+    align-content: center;
+    border-radius: 5px;
+    margin-right: 10px;
+    overflow-y: hidden; /* Initially hidden */
+    min-height: 10px; /* Minimum height */
+    max-height: 72px; 
+    line-height: 1.3;
+}
+
+.text-box button {
+    background: white;
+    color: #006e00;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
